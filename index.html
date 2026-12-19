@@ -28,17 +28,40 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 #logo{height:32px}#brand{font-size:16px;letter-spacing:.04em;margin:0}
 #tools{padding:10px 6px;gap:6px}#tools .b{width:42px;height:42px;border-radius:11px;justify-content:center}#tools svg{width:22px;height:22px}
 .b:active{background:rgba(255,255,255,.14)}#add{font-size:20px;padding:4px 12px}
+#tb{display:none;position:absolute;z-index:7;background:#1c2027;border:1px solid var(--ln);border-radius:13px;padding:4px;gap:2px;align-items:center;box-shadow:0 10px 28px #000b}
+#tb label{position:relative;display:inline-flex}#tb input{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+#tbs{position:absolute;left:10px;right:10px;bottom:4px;height:3px;border-radius:2px}
+#dg{display:none;position:fixed;inset:0;background:#000a;z-index:20;align-items:center;justify-content:center}
+#dbx{width:min(540px,94vw);max-height:88vh;overflow:auto;background:#0a0c10;border:1px solid var(--ln);border-radius:20px;padding:22px}
+#dh{display:flex;justify-content:space-between;align-items:center;font-size:19px;margin-bottom:14px}
+#dtabs{display:flex;gap:22px;border-bottom:1px solid var(--ln);margin-bottom:6px}
+#dtabs button{background:none;border:0;color:var(--mu);font:inherit;font-size:16px;padding:8px 0;border-bottom:2px solid transparent}#dtabs .on{color:var(--tx);border-color:var(--tx)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:14px 0}
+.row input:not([type=checkbox]):not([type=range]):not([type=color]),.row select{width:55%;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:11px;font:inherit}
+.row input[type=color]{width:60px;height:36px;border:0;background:none}#df{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+#dok{background:var(--tx);color:var(--bg)}#dcancel{border:1px solid var(--ln)}
+#ft{position:absolute;left:10px;top:58px;z-index:6;display:flex;align-items:center;gap:2px;background:#1c2027;border:1px solid var(--ln);border-radius:15px;padding:4px 6px 4px 2px;box-shadow:0 10px 28px #000b}
+#ft .b{width:44px;height:44px;padding:0;justify-content:center;border-radius:11px}#ft svg{width:24px;height:24px}#fh{padding:10px 5px;opacity:.45;touch-action:none;cursor:grab;display:flex}#fh svg{width:18px}
+#bn{display:none;position:absolute;top:12px;right:84px;z-index:6;align-items:center;gap:14px;background:#1c2027;border-radius:14px;padding:6px 8px 6px 8px;box-shadow:0 10px 28px #000b}
+#bns{background:rgba(255,255,255,.12);padding:6px 11px;border-radius:9px}
+#ab{display:none;position:absolute;left:50%;bottom:36px;transform:translateX(-50%);z-index:6;align-items:center;gap:2px;background:#1c2027;border:1px solid var(--ln);border-radius:32px;padding:5px 8px;box-shadow:0 10px 28px #000b}
+.sep{width:1px;height:26px;background:var(--ln);margin:0 7px}#ab .b{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%}
+#ch{isolation:isolate}#cv{z-index:1}#cv{width:100%;height:100%}
+#st{font-size:12px;margin:0 6px;white-space:nowrap}#pop input[type=text]{width:190px;height:32px;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:0 8px}#dbody .row .b{padding:4px 11px}
 </style></head><body><div id="app">
 <div id="top"><div id="bx"><img id="logo" src="logo.png" alt="" onerror="this.style.display='none'"><b id="brand">Aurionreplay</b></div><div id="tabs"></div></div>
 <div id="bar">
 <select id="sym"></select><span id="tfs"></span>
 <button class="b" id="tyc" data-ic="candle" title="Candlestick"></button><button class="b" id="tyl" data-ic="line" title="Line"></button><button class="b" id="bell" data-ic="bell" title="Alert"></button>
-<span class="sp"></span><button class="b" id="rp"><span data-ic="replay"></span>Replay</button><button class="b" id="gear" data-ic="palette" title="Warna tema"></button></div>
-<div id="main"><div id="tools">
-<button class="b" data-t="cursor" data-ic="cursor" title="Kursor"></button><button class="b" data-t="trend" data-ic="trend" title="Sudut tren"></button><button class="b" data-t="fib" data-ic="fib" title="Fib retracement"></button><button class="b" data-t="ext" data-ic="ext" title="Fib ekstensi berbasis tren"></button><button class="b" data-t="long" data-ic="long" title="Posisi pembelian"></button><button class="b" data-t="short" data-ic="short" title="Posisi penjualan"></button><button class="b" data-t="del" data-ic="del" title="Hapus gambar terakhir"></button></div>
-<div id="cw"><div id="ch"></div><canvas id="cv"></canvas><div id="toast"></div>
+<span id="st"></span><span class="sp"></span><button class="b" id="rp"><span data-ic="replay"></span>Replay</button><button class="b" id="gear" data-ic="palette" title="Warna tema"></button></div>
+<div id="main"><div id="cw"><div id="ch"></div><canvas id="cv"></canvas><div id="toast"></div>
+<div id="ft"><span id="fh" data-ic="grip"></span><button class="b" data-t="trend" data-ic="trend" title="Sudut tren"></button><button class="b" data-t="fib" data-ic="fib" title="Fib retracement"></button><button class="b" data-t="ext" data-ic="ext" title="Fib ekstensi berbasis tren"></button><button class="b" data-t="long" data-ic="long" title="Posisi pembelian"></button><button class="b" data-t="short" data-ic="short" title="Posisi penjualan"></button></div>
+<div id="bn"><b id="bns"></b><span id="bnt"></span><button class="b" id="bnx" data-ic="trash" title="Batalkan gambar"></button></div>
+<div id="ab"><button class="b" id="abb" data-ic="back" title="Keluar dari tool"></button><span class="b on" id="abt"></span><i class="sep"></i><button class="b" id="abm" data-ic="magnet" title="Magnet ke OHLC"></button><button class="b" id="abe" data-ic="eye" title="Sembunyikan gambar"></button><button class="b" id="abl" data-ic="lock" title="Kunci semua gambar"></button><i class="sep"></i><button class="b" id="abu" data-ic="undo" title="Hapus gambar terakhir"></button></div>
+<div id="tb"><label class="b" title="Warna"><span data-ic="pen"></span><i id="tbs"></i><input type="color" id="tbc"></label><button class="b" id="tbw" title="Ketebalan"></button><button class="b" id="tbl" data-ic="dash" title="Gaya garis"></button><button class="b" id="tbk" title="Kunci"></button><button class="b" id="tbg" data-ic="gear" title="Pengaturan"></button><button class="b" id="tbd" data-ic="trash" title="Hapus"></button></div>
 <div id="rb"><button class="b" id="rs"><span data-ic="start"></span>Start bar</button><button class="b" id="rpl" data-ic="play"></button><button class="b" id="rst" data-ic="step"></button>
 <select id="rsp"><option>1</option><option selected>5</option><option>10</option><option>30</option></select>x <input type="date" id="rd"><button class="b" id="rx" data-ic="close"></button></div></div></div>
+<div id="dg"><div id="dbx"><div id="dh"><b id="dt"></b><button class="b" id="dx" data-ic="close"></button></div><div id="dtabs"><button data-p="i" class="on">Input</button><button data-p="c">Corak</button><button data-p="v">Visibilitas</button></div><div id="dbody"></div><div id="df"><button class="b" id="dcancel">Batal</button><button class="b" id="dok">Ok</button></div></div></div>
 <div id="pop"><label>Warna aksen<input type="color" id="c-accent"></label><label>Candle naik<input type="color" id="c-up"></label><label>Candle turun<input type="color" id="c-down"></label><button class="b" id="c-reset">Kembalikan default</button></div>
 </div>
 <script>/*!
@@ -52,7 +75,12 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 <script>
 const $=s=>document.querySelector(s),css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const S=(b)=>`<svg viewBox="0 0 24 24">${b}</svg>`,F='fill="currentColor"';
-const IC={cursor:S('<path d="M5 3.5l13 6.5-5.5 1.8L10 17.5z"/>'),
+const IC={grip:S('<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.8"/>'),back:S('<path d="M15 5l-7 7 7 7"/>'),
+magnet:S('<path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4zM6 8h4M14 8h4"/>'),eye:S('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+eyeoff:S('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/>'),undo:S('<path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>'),pen:S('<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/>'),dash:S('<path d="M3 12h4M10 12h4M17 12h4"/>'),
+lock:S('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),unlock:S('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-1.5"/>'),
+gear:S('<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'),
+trash:S('<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6"/>'),cursor:S('<path d="M5 3.5l13 6.5-5.5 1.8L10 17.5z"/>'),
 trend:S('<circle cx="5.5" cy="18.5" r="1.8"/><circle cx="18" cy="6" r="1.8"/><path d="M7 17.2L16.6 7.3M7.5 18.5H20M11.5 18.5a6 6 0 0 0-1.6-4"/>'),
 fib:S('<circle cx="5" cy="6" r="1.6"/><circle cx="19" cy="18" r="1.6"/><path d="M8 6h12M4 10h16M4 14h16M4 18h12"/>'),
 ext:S('<circle cx="5" cy="17" r="1.5"/><circle cx="9.5" cy="8" r="1.5"/><circle cx="13" cy="13" r="1.5"/><path d="M6 15.7l2.6-6M10.6 9l1.5 3M15.5 8H20M15.5 12H20M15.5 16H20M15.5 20H20"/>'),
@@ -90,10 +118,10 @@ if(fit)chart.timeScale().setVisibleLogicalRange({from:cd.length-140,to:cd.length
 function ui(){$('#tabs').innerHTML=tabs.map((t,i)=>`<div class="tab${i==ci?' on':''}" data-i="${i}">${t.sym} <i>${TFN[t.tf]}</i><u data-x="${i}">×</u></div>`).join('')+'<div class="tab" id="add">＋</div>';
 $('#tfs').innerHTML=TFS.map(f=>`<button class="b${f==T().tf?' on':''}" data-f="${f}">${TFN[f]}</button>`).join('');
 $('#sym').value=T().sym;$('#tyc').classList.toggle('on',T().type=='c');$('#tyl').classList.toggle('on',T().type=='l');
-document.querySelectorAll('#tools button').forEach(b=>b.classList.toggle('on',b.dataset.t==tool));
-$('#rp').classList.toggle('on',!!R.mode);cv.style.pointerEvents=(tool!='cursor'||R.mode=='pick')?'auto':'none'}
+document.querySelectorAll('#ft button').forEach(b=>b.classList.toggle('on',b.dataset.t==tool));
+$('#rp').classList.toggle('on',!!R.mode);cv.style.pointerEvents=(tool!='cursor'||R.mode=='pick'||sel)?'auto':'none';syncTb();syncAb()}
 const toast=m=>{const e=$('#toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',1800)};
-function stopRp(){clearInterval(R.tm);R.tm=null;$('#rpl').innerHTML=IC.play;R.mode=null;$('#rb').style.display='none';render(false);ui()}
+function stopRp(){sel=null;clearInterval(R.tm);R.tm=null;$('#rpl').innerHTML=IC.play;R.mode=null;$('#rb').style.display='none';render(false);ui()}
 function pick(){clearInterval(R.tm);R.tm=null;$('#rpl').innerHTML=IC.play;R.mode='pick';R.x=null;$('#rb').style.display='none';render(false);ui()}
 function seek(t){R.t=Math.max(t,M1[T().sym][0].time);R.mode='play';$('#rb').style.display='flex';render(false);ui()}
 function play(){if(R.tm){clearInterval(R.tm);R.tm=null;$('#rpl').innerHTML=IC.play;return}$('#rpl').innerHTML=IC.pause;
@@ -111,37 +139,110 @@ $('#rp').onclick=()=>R.mode?stopRp():pick();$('#rs').onclick=pick;$('#rx').oncli
 $('#rst').onclick=()=>{R.t=Math.min(R.t+T().tf*60,last());render(false)};
 $('#rsp').onchange=e=>{R.sp=+e.target.value;if(R.tm){play();play()}};
 $('#rd').onchange=e=>{const t=Date.parse(e.target.value)/1000,m=M1[T().sym],b=m.find(x=>x.time>=t);if(b)seek(b.time);else toast('Tanggal di luar data')};
-$('#tools').onclick=e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(!t)return;if(t=='del'){T().dr.pop();return}tool=t;curD=null;ui()};
+$('#ft').onclick=e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(!t)return;tool=tool==t?'cursor':t;curD=null;cur=null;sel=null;ui();if(tool!='cursor')cur=cpt(cw.clientWidth/2,cw.clientHeight/2)};
 $('#gear').onclick=()=>{const p=$('#pop');p.style.display=p.style.display=='flex'?'none':'flex'};
 for(const k in DEF)$('#c-'+k.slice(2)).oninput=e=>{TH[k]=e.target.value;try{localStorage.setItem('aur',JSON.stringify(TH))}catch(x){}setTh();if(st=='c')ser.applyOptions(copt());else ser.applyOptions({color:css('--accent')})};
 $('#c-reset').onclick=()=>{TH={};try{localStorage.removeItem('aur')}catch(x){}setTh();render(false)};
-addEventListener('keydown',e=>{if(e.key=='Escape'){curD=null;tool='cursor';if(R.mode=='pick')stopRp();ui()}});
+addEventListener('keydown',e=>{if(e.key=='Escape'){curD=null;sel=null;tool='cursor';if(R.mode=='pick')stopRp();ui()}});
+let sel=null,drag0=null,dtab='i',snap=null;
+const NAME={trend:'Sudut tren',fib:'Fib retracement',ext:'Fib ekstensi berbasis tren',long:'Posisi pembelian',short:'Posisi penjualan'},dash=d=>d.ls==1?[9,6]:d.ls==2?[2,5]:[];
 const toXY=p=>{const x=chart.timeScale().timeToCoordinate(p.t-p.t%(T().tf*60)),y=ser.priceToCoordinate(p.p);return x==null||y==null?null:{x,y}};
 const fromXY=(x,y)=>{let t=chart.timeScale().coordinateToTime(x);if(t==null)t=cd.length?cd[cd.length-1].time:0;return{t,p:ser.coordinateToPrice(y)}};
-function fin(){const d=curD;curD=null;tool='cursor';if(d.k=='trend')d.txt=prompt('Teks untuk garis sudut tren (boleh kosong):','')||'';T().dr.push(d);ui()}
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);if(R.mode=='pick'){R.x=e.offsetX;return}const p=fromXY(e.offsetX,e.offsetY);
-if(!curD){curD={k:tool,pts:[p,{...p}]};drag=true}else if(curD.pts.length==2){curD.pts.push(p);fin()}};
-cv.onpointermove=e=>{if(R.mode=='pick')R.x=e.offsetX;else if(curD&&drag)curD.pts[1]=fromXY(e.offsetX,e.offsetY)};
-cv.onpointerup=()=>{if(R.mode=='pick'){if(R.x==null)return;const t=fromXY(R.x,0).t,s=T().tf*60;seek(Math.min(t-t%s+s-60,last()));return}
-if(curD&&drag){drag=false;if(NEED[curD.k]==2)fin()}};
-function shape(d){const P=d.pts.map(toXY);if(P.some(q=>!q))return;const A=css('--accent'),U=css('--up'),D=css('--down'),W=cw.clientWidth,dp=SYMS[T().sym].dp;
-ctx.lineWidth=2;ctx.strokeStyle=A;ctx.fillStyle=A;ctx.font='12px system-ui';ctx.textAlign='left';
-const ln=(a,b,c)=>{ctx.strokeStyle=c||A;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()},dot=q=>{ctx.fillStyle=A;ctx.beginPath();ctx.arc(q.x,q.y,4,0,7);ctx.fill()};
-if(d.k=='trend'||(d.k=='ext'&&P.length<3)){ln(P[0],P[1]);P.forEach(dot);
-if(d.k=='trend'){let a=Math.atan2(P[1].y-P[0].y,P[1].x-P[0].x);if(a>1.5708||a<-1.5708)a+=Math.PI;const deg=Math.round(-a*180/Math.PI);
-ctx.save();ctx.translate((P[0].x+P[1].x)/2,(P[0].y+P[1].y)/2);ctx.rotate(a);ctx.textAlign='center';ctx.fillStyle=A;ctx.fillText(d.txt||'',0,-8);ctx.fillStyle='#7f8b9d';ctx.fillText(deg+'°',0,17);ctx.restore()}}
-else if(d.k=='fib'||d.k=='ext'){const e=d.k=='ext',L=e?[0,.618,1,1.618,2.618]:[0,.236,.382,.5,.618,.786,1],a=d.pts,x0=Math.min(...P.map(q=>q.x));
-ln(P[0],P[1],rgba(A,.6));if(e)ln(P[1],P[2],rgba(A,.6));
-L.forEach((l,i)=>{const pr=e?a[2].p+(a[1].p-a[0].p)*l:a[1].p-(a[1].p-a[0].p)*l,y=ser.priceToCoordinate(pr);if(y==null)return;
-ctx.lineWidth=1;ctx.strokeStyle=rgba(A,.35+.15*(i%2));ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(W,y);ctx.stroke();ctx.fillStyle=A;ctx.fillText(l+'  '+pr.toFixed(dp),x0+6,y-4)});P.forEach(dot)}
-else{const x1=Math.min(P[0].x,P[1].x),w=Math.max(Math.abs(P[1].x-P[0].x),80),ey=P[0].y,ty=P[1].y,sy=ey-(ty-ey)/2;
-ctx.fillStyle=rgba(U,.22);ctx.fillRect(x1,Math.min(ey,ty),w,Math.abs(ty-ey));ctx.fillStyle=rgba(D,.22);ctx.fillRect(x1,Math.min(ey,sy),w,Math.abs(sy-ey));
-ln({x:x1,y:ey},{x:x1+w,y:ey});ctx.fillStyle=A;ctx.fillText((d.k=='long'?'Long':'Short')+'  RR 2.0',x1+6,ey-6);dot(P[0]);dot(P[1])}}
-function frame(){const W=cw.clientWidth,H=cw.clientHeight;ctx.clearRect(0,0,W,H);
-T().dr.forEach(shape);if(curD)shape(curD);
+const DLV=k=>(k=='ext'?[0,.618,1,1.618,2.618]:[0,.236,.382,.5,.618,.786,1]).map(v=>({v,on:true}));
+const lvl=d=>{const e=d.k=='ext',a=d.pts;return(d.lv||DLV(d.k)).filter(x=>x.on).map(x=>({l:x.v,pr:e?a[2].p+(a[1].p-a[0].p)*x.v:a[1].p-(a[1].p-a[0].p)*x.v}))};
+const stopOf=d=>d.stop!=null?d.stop:d.pts[0].p-(d.pts[1].p-d.pts[0].p)/2,isP=d=>d.k=='long'||d.k=='short';
+const geo=(d,P)=>({x1:Math.min(P[0].x,P[1].x),w:Math.max(Math.abs(P[1].x-P[0].x),80),ey:P[0].y,ty:P[1].y,sy:ser.priceToCoordinate(stopOf(d))});
+function handles(d){const P=d.pts.map(toXY);if(isP(d)){const g=P[0]&&P[1]?geo(d,P):null;P.push(g&&g.sy!=null?{x:P[0].x,y:g.sy}:null)}return P}
+const D2=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function segd(p,a,b){const l=(b.x-a.x)**2+(b.y-a.y)**2||1,t=Math.max(0,Math.min(1,((p.x-a.x)*(b.x-a.x)+(p.y-a.y)*(b.y-a.y))/l));return Math.hypot(p.x-a.x-t*(b.x-a.x),p.y-a.y-t*(b.y-a.y))}
+function hit(d,pt){if(HID||d.vis&&!d.vis.includes(T().tf))return false;const P=d.pts.map(toXY);if(P.some(q=>!q))return false;
+if(d.k=='trend')return segd(pt,P[0],P[1])<14;
+if(isP(d)){const g=geo(d,P);return pt.x>=g.x1&&pt.x<=g.x1+g.w&&pt.y>=Math.min(g.ey,g.ty,g.sy)-6&&pt.y<=Math.max(g.ey,g.ty,g.sy)+6}
+const ys=lvl(d).map(o=>ser.priceToCoordinate(o.pr)).filter(y=>y!=null),x0=Math.min(...P.map(q=>q.x));return pt.x>=x0-10&&pt.y>=Math.min(...ys)-8&&pt.y<=Math.max(...ys)+8}
+function fin(){const d=curD;curD=null;tool='cursor';d.pts=d.pts.slice(0,NEED[d.k]);Object.assign(d,{w:2,ls:0,lock:false,vis:null,op:22,ang:true,pr:true,txt:''});if(d.k=='fib'||d.k=='ext')d.lv=DLV(d.k);
+if(isP(d))d.stop=stopOf(d);T().dr.push(d);sel=d;ui();if(d.k=='trend')openDg()}
+function syncTb(){const d=sel;$('#tbw').textContent=(d&&d.w||2)+'px';$('#tbk').innerHTML=d&&d.lock?IC.lock:IC.unlock;$('#tbs').style.background=(d&&d.c)||css('--accent');if(d)$('#tbc').value=d.c||css('--accent')}
+$('#tbc').oninput=e=>{sel.c=e.target.value;syncTb()};$('#tbw').onclick=()=>{sel.w=sel.w%4+1;syncTb()};$('#tbl').onclick=()=>{sel.ls=((sel.ls||0)+1)%3};
+$('#tbk').onclick=()=>{sel.lock=!sel.lock;syncTb()};$('#tbg').onclick=()=>openDg();$('#tbd').onclick=()=>{T().dr=T().dr.filter(d=>d!==sel);sel=null;ui()};
+function openDg(){snap=JSON.stringify(sel);dtab='i';$('#dt').textContent=NAME[sel.k];$('#dg').style.display='flex';dbody()}
+function dbody(){const d=sel,dp=SYMS[T().sym].dp;document.querySelectorAll('#dtabs button').forEach(b=>b.classList.toggle('on',b.dataset.p==dtab));
+const row=(l,c)=>`<div class="row"><span>${l}</span>${c}</div>`,num=(k,v)=>`<input type="number" step="any" data-n="${k}" value="${(+v).toFixed(dp)}">`,ck=(f,v)=>`<input type="checkbox" data-f="${f}" ${v?'checked':''}>`;let b='';
+if(dtab=='i'){if(d.k=='trend')b=row('Teks',`<input data-f="txt" value="${d.txt||''}">`)+row('Tampilkan sudut',ck('ang',d.ang));
+else if(isP(d))b=row('Harga entri',num('e',d.pts[0].p))+row('Target',num('t',d.pts[1].p))+row('Stop',num('s',d.stop))+row('Risk/Reward',`<span>${(Math.abs(d.pts[1].p-d.pts[0].p)/Math.abs(d.pts[0].p-d.stop)).toFixed(2)}</span>`);
+else{if(!d.lv)d.lv=DLV(d.k);b=row('Tampilkan harga',ck('pr',d.pr))+d.lv.map((x,i)=>`<div class="row"><input type="checkbox" data-lc="${i}" ${x.on?'checked':''}><input type="number" step="any" data-lv="${i}" value="${x.v}"><button class="b" data-ld="${i}">×</button></div>`).join('')+`<div class="row"><input type="number" step="any" id="nl" placeholder="Level baru, mis. 0.705"><button class="b" id="al">Tambah</button></div>`}}
+else if(dtab=='c')b=row('Warna',`<input type="color" data-f="c" value="${d.c||css('--accent')}">`)+row('Ketebalan',`<select data-f="w">${[1,2,3,4].map(i=>`<option ${i==d.w?'selected':''}>${i}</option>`).join('')}</select>`)+row('Gaya garis',`<select data-f="ls">${['Solid','Putus-putus','Titik'].map((n,i)=>`<option value="${i}" ${i==d.ls?'selected':''}>${n}</option>`).join('')}</select>`)+row('Isi (opasitas)',`<input type="range" min="0" max="60" data-f="op" value="${d.op}">`);
+else b=TFS.map(f=>row(TFN[f],`<input type="checkbox" data-v="${f}" ${!d.vis||d.vis.includes(f)?'checked':''}>`)).join('');$('#dbody').innerHTML=b}
+$('#dtabs').onclick=e=>{if(e.target.dataset.p){dtab=e.target.dataset.p;dbody()}};
+$('#dbody').oninput=e=>{const t=e.target,f=t.dataset.f;if(t.dataset.lc!=null)sel.lv[+t.dataset.lc].on=t.checked;else if(t.dataset.lv!=null){const v=parseFloat(t.value);if(!isNaN(v))sel.lv[+t.dataset.lv].v=v}else if(f){sel[f]=t.type=='checkbox'?t.checked:(['w','ls','op'].includes(f)?+t.value:t.value)}
+else if(t.dataset.n){const v=+t.value;if(t.dataset.n=='e')sel.pts[0].p=v;else if(t.dataset.n=='t')sel.pts[1].p=v;else sel.stop=v}
+else if(t.dataset.v){const v=[...document.querySelectorAll('[data-v]')].filter(c=>c.checked).map(c=>+c.dataset.v);sel.vis=v.length==TFS.length?null:v}syncTb()};
+$('#dbody').onclick=e=>{const t=e.target;if(t.dataset.ld!=null){sel.lv.splice(+t.dataset.ld,1);dbody()}else if(t.id=='al'){const v=parseFloat($('#nl').value);if(!isNaN(v)){sel.lv.push({v,on:true});sel.lv.sort((a,b)=>a.v-b.v);dbody()}}};
+const closeDg=()=>{$('#dg').style.display='none'};$('#dok').onclick=closeDg;$('#dx').onclick=closeDg;
+$('#dcancel').onclick=()=>{const i=T().dr.indexOf(sel),o=JSON.parse(snap);T().dr[i]=o;sel=o;closeDg();syncTb()};
+chart.subscribeClick(p=>{if(!p.point||tool!='cursor'||R.mode||curD||sel)return;const d=[...T().dr].reverse().find(d=>hit(d,p.point));if(d){sel=d;ui()}});
+let cur=null,MG=false,HID=false,LA=false;
+const prev=()=>{if(curD&&cur)for(let i=curD.n;i<curD.pts.length;i++)curD.pts[i]=cur.p};
+function cpt(x,y){const p=fromXY(x,y);if(MG){const b=cd.find(b=>b.time===p.t);if(b){let bp=null,bd=30;for(const v of[b.open,b.high,b.low,b.close]){const yy=ser.priceToCoordinate(v);if(yy!=null&&Math.abs(yy-y)<bd){bd=Math.abs(yy-y);bp=v}}if(bp!=null){p.p=bp;const q=toXY(p);if(q)return{p,x:q.x,y:q.y}}}}return{p,x,y}}
+function syncAb(){const on=tool!='cursor';$('#ab').style.display=on?'flex':'none';$('#bn').style.display=on?'flex':'none';if(!on)cur=null;
+$('#abt').innerHTML=IC[tool]||'';$('#abm').classList.toggle('on',MG);$('#abe').classList.toggle('on',HID);$('#abe').innerHTML=HID?IC.eyeoff:IC.eye;$('#abl').classList.toggle('on',LA)}
+$('#abb').onclick=()=>{tool='cursor';curD=null;ui()};$('#abm').onclick=()=>{MG=!MG;syncAb()};$('#abe').onclick=()=>{HID=!HID;if(HID)sel=null;ui()};$('#abl').onclick=()=>{LA=!LA;ui()};
+$('#abu').onclick=()=>{T().dr.pop();sel=null;ui()};$('#bnx').onclick=()=>{curD=null;syncAb()};
+$('#fh').onpointerdown=e=>{const f=$('#ft'),r=f.getBoundingClientRect(),c=cw.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;
+const mv=v=>{f.style.left=Math.max(0,Math.min(cw.clientWidth-f.offsetWidth,v.clientX-c.left-ox))+'px';f.style.top=Math.max(0,Math.min(cw.clientHeight-f.offsetHeight,v.clientY-c.top-oy))+'px'};
+const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);const pt={x:e.offsetX,y:e.offsetY};if(R.mode=='pick'){R.x=pt.x;return}
+if(tool!='cursor'){cur=cpt(pt.x,pt.y);prev();return}
+if(sel&&!sel.lock&&!LA){let bi=-1,bd=20;handles(sel).forEach((q,i)=>{if(q&&D2(q,pt)<bd){bd=D2(q,pt);bi=i}});if(bi>=0){drag0={h:bi};return}}
+const d=[...T().dr].reverse().find(d=>hit(d,pt));
+if(d){sel=d;if(!d.lock&&!LA)drag0={pt,orig:d.pts.map(toXY),os:isP(d)?ser.priceToCoordinate(d.stop):null};ui();return}
+sel=null;ui()};
+cv.onpointermove=e=>{const x=e.offsetX,y=e.offsetY;if(R.mode=='pick'){R.x=x;return}
+if(tool!='cursor'){cur=cpt(x,y);prev();return}
+if(drag0&&sel){const p=fromXY(x,y);if(drag0.h!=null){if(drag0.h<sel.pts.length)sel.pts[drag0.h]=p;else sel.stop=p.p}
+else{const dx=x-drag0.pt.x,dy=y-drag0.pt.y;sel.pts=drag0.orig.map(q=>fromXY(q.x+dx,q.y+dy));if(drag0.os!=null)sel.stop=ser.coordinateToPrice(drag0.os+dy)}}};
+cv.onpointerup=e=>{if(R.mode=='pick'){if(R.x==null)return;const t=fromXY(R.x,0).t,s=T().tf*60;seek(Math.min(t-t%s+s-60,last()));return}
+if(tool!='cursor'&&cur){const p=cur.p;if(!curD)curD={k:tool,pts:Array(NEED[tool]).fill(p),n:1};else{curD.pts[curD.n]=p;curD.n++;prev()}
+if(curD.n>=NEED[curD.k]){fin();cur=null}return}drag0=null};
+function shape(d,isSel){if(d.vis&&!d.vis.includes(T().tf))return;const P=d.pts.map(toXY);if(P.some(q=>!q))return;
+const A=d.c||css('--accent'),U=css('--up'),D=css('--down'),W=cw.clientWidth,dp=SYMS[T().sym].dp,op=(d.op==null?22:d.op)/100;
+ctx.lineWidth=d.w||2;ctx.setLineDash(dash(d));ctx.strokeStyle=A;ctx.fillStyle=A;ctx.font='12px system-ui';ctx.textAlign='left';
+const ln=(a,b,c)=>{ctx.strokeStyle=c||A;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()};
+if(d.k=='trend'||(d.k=='ext'&&NEED.ext>P.length)){ln(P[0],P[1]);
+if(d.k=='trend'){let a=Math.atan2(P[1].y-P[0].y,P[1].x-P[0].x);if(a>1.5708||a<-1.5708)a+=Math.PI;ctx.save();ctx.setLineDash([]);ctx.translate((P[0].x+P[1].x)/2,(P[0].y+P[1].y)/2);ctx.rotate(a);ctx.textAlign='center';ctx.fillStyle=A;ctx.fillText(d.txt||'',0,-8);if(d.ang!==false){ctx.fillStyle='#7f8b9d';ctx.fillText(Math.round(-a*180/Math.PI)+'°',0,17)}ctx.restore()}}
+else if(d.k=='fib'||d.k=='ext'){const x0=Math.min(...P.map(q=>q.x));ln(P[0],P[1],rgba(A,.6));if(d.k=='ext')ln(P[1],P[2],rgba(A,.6));
+lvl(d).forEach((o,i)=>{const y=ser.priceToCoordinate(o.pr);if(y==null)return;ctx.strokeStyle=rgba(A,.4+.15*(i%2));ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(W,y);ctx.stroke();ctx.fillStyle=A;ctx.fillText(o.l+(d.pr===false?'':'  '+o.pr.toFixed(dp)),x0+6,y-4)})}
+else{const g=geo(d,P),sy=g.sy==null?g.ey:g.sy,rr=Math.abs(d.pts[1].p-d.pts[0].p)/(Math.abs(d.pts[0].p-stopOf(d))||1);
+ctx.fillStyle=rgba(U,op);ctx.fillRect(g.x1,Math.min(g.ey,g.ty),g.w,Math.abs(g.ty-g.ey));ctx.fillStyle=rgba(D,op);ctx.fillRect(g.x1,Math.min(g.ey,sy),g.w,Math.abs(sy-g.ey));
+ln({x:g.x1,y:g.ey},{x:g.x1+g.w,y:g.ey});ctx.fillStyle=A;ctx.fillText((d.k=='long'?'Long':'Short')+'  RR '+rr.toFixed(2),g.x1+6,g.ey-6)}
+ctx.setLineDash([]);
+if(isSel&&!d.lock)handles(d).forEach(q=>{if(!q)return;ctx.fillStyle='#090c11';ctx.strokeStyle=A;ctx.lineWidth=2;ctx.beginPath();ctx.arc(q.x,q.y,7,0,7);ctx.fill();ctx.stroke()})}
+function frame(){const W=cw.clientWidth,H=cw.clientHeight;ctx.clearRect(0,0,W,H);if(!HID)T().dr.forEach(d=>shape(d,d===sel));if(curD)shape(curD);
 if(R.mode=='pick'&&R.x!=null){ctx.fillStyle='rgba(9,12,17,.6)';ctx.fillRect(R.x,0,W-R.x,H);ctx.fillStyle=css('--accent');ctx.fillRect(R.x-1,0,2,H)}
 if(R.mode=='pick'){ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillStyle='#d8dee8';ctx.fillText('Replay: ketuk bar untuk mulai dari sini (Esc batal)',W/2,H-28)}
+if(tool!='cursor'){const n=curD?curD.n+1:1,N=NEED[tool];$('#bns').textContent=n+' dari '+N;$('#bnt').textContent=n==1?'Gerakkan kursor ke titik permulaan':n==N?'Gerakkan kursor ke titik akhir':'Gerakkan kursor ke titik berikutnya';
+if(cur){ctx.save();ctx.setLineDash([6,5]);ctx.lineWidth=1;ctx.strokeStyle=css('--accent');ctx.beginPath();ctx.moveTo(cur.x,0);ctx.lineTo(cur.x,H);ctx.moveTo(0,cur.y);ctx.lineTo(W,cur.y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=css('--accent');ctx.beginPath();ctx.arc(cur.x,cur.y,4.5,0,7);ctx.fill();
+ctx.font='12px system-ui';ctx.textAlign='left';const lb=cur.p.p.toFixed(SYMS[T().sym].dp),tw=ctx.measureText(lb).width+14,ts=new Date(cur.p.t*1000).toISOString().slice(5,16).replace('T',' '),tw2=ctx.measureText(ts).width+14;
+ctx.fillStyle='#000';ctx.fillRect(W-tw-2,cur.y-11,tw,22);ctx.fillRect(Math.max(0,Math.min(W-tw2,cur.x-tw2/2)),H-24,tw2,22);ctx.fillStyle='#fff';ctx.fillText(lb,W-tw+5,cur.y+4);ctx.fillText(ts,Math.max(0,Math.min(W-tw2,cur.x-tw2/2))+7,H-9);ctx.restore()}}
+const tb=$('#tb'),hs=sel&&!HID&&R.mode!='pick'?handles(sel).filter(q=>q):[];
+if(hs.length){tb.style.display='flex';const x=hs.reduce((s,q)=>s+q.x,0)/hs.length,y=Math.min(...hs.map(q=>q.y));tb.style.left=Math.max(4,Math.min(W-tb.offsetWidth-4,x-tb.offsetWidth/2))+'px';tb.style.top=Math.max(4,y-62)+'px'}else tb.style.display='none';
 requestAnimationFrame(frame)}
 function size(){const w=cw.clientWidth,h=cw.clientHeight,d=devicePixelRatio||1;cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0)}
 new ResizeObserver(size).observe(cw);document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=IC[e.dataset.ic]);setTh();ui();render(true);size();frame();
+let API='https://parchment-impatient-manmade.ngrok-free.dev',KEY='2478f480fee92542306258f1',ws=null,loaded=false,lastS='';
+const stat=(t,c)=>{const e=$('#st');e.textContent=t;e.style.color=c||'var(--mu)'},hdr=()=>({'x-key':KEY,'content-type':'application/json','ngrok-skip-browser-warning':'1'});
+function upsert(sym,r){const m=M1[sym]||(M1[sym]=[]),l=m[m.length-1];if(l&&l.time===r.time)Object.assign(l,r);else if(!l||r.time>l.time)m.push(r);else{const i=m.findIndex(x=>x.time===r.time);if(i>=0)m[i]=r;else{m.push(r);m.sort((a,b)=>a.time-b.time)}}}
+function live(sym,r){upsert(sym,r);if(sym!==T().sym||R.mode==='play'||!ser)return;const s=T().tf*60,k=r.time-r.time%s,l=cd[cd.length-1];let b;
+if(l&&l.time===k){l.high=Math.max(l.high,r.high);l.low=Math.min(l.low,r.low);l.close=r.close;b=l}else if(!l||k>l.time){b={time:k,open:r.open,high:r.high,low:r.low,close:r.close};cd.push(b)}else return;
+ser.update(T().type=='c'?b:{time:b.time,value:b.close})}
+function wsOpen(){try{ws=new WebSocket(API.replace(/^http/,'ws')+'/ws?key='+encodeURIComponent(KEY));ws.onopen=()=>stat('● Live','#26a69a');
+ws.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.c&&SYMS[m.sym])live(m.sym,{time:m.c[0],open:m.c[1],high:m.c[2],low:m.c[3],close:m.c[4]})}catch(x){}};
+ws.onclose=()=>{stat('Terputus, mencoba lagi…','#ef5350');setTimeout(wsOpen,3000)}}catch(e){}}
+async function connect(){if(!API){stat('Mode demo');return}
+try{stat('Memuat data…');const r=await fetch(API+'/api/history',{headers:hdr()});if(r.status==401){stat('Kunci web ditolak server','#ef5350');return}if(!r.ok)throw 0;
+const j=await r.json();for(const s in j)if(SYMS[s]&&j[s].length)M1[s]=j[s].map(a=>({time:a[0],open:a[1],high:a[2],low:a[3],close:a[4]}));
+try{const q=await fetch(API+'/api/state',{headers:hdr()});if(q.ok){const s=await q.json();if(s&&s.tabs&&s.tabs.length){tabs=s.tabs;ci=Math.min(s.ci||0,tabs.length-1);if(s.TH){TH=s.TH;setTh()}}}}catch(e){}
+lastS=JSON.stringify({tabs,ci,TH});loaded=true;render(true);ui();wsOpen()}catch(e){stat('Server tidak terjangkau (mode demo)','#ef5350')}}
+setInterval(()=>{if(!loaded||!API)return;const s=JSON.stringify({tabs,ci,TH});if(s===lastS)return;lastS=s;fetch(API+'/api/state',{method:'PUT',headers:hdr(),body:s}).catch(()=>{})},2000);
+connect();
+
 </script></body></html>
